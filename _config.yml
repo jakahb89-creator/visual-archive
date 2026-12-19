@@ -1,0 +1,11 @@
+title: Jaka HB Visual Archive
+url: https://jakahb89-creator.github.io
+baseurl: /visual-archive
+markdown: kramdown
+collections:
+  field_notes:
+    output: false
+  longform:
+    output: false
+exclude:
+  - README.md

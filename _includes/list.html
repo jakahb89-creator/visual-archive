@@ -1,0 +1,12 @@
+{% assign posts = site[page.collection_key] | sort: 'tanggal' | reverse %}
+<div class="stories">
+{% for post in posts %}
+{% assign text = post.content | strip %}
+<article id="{{ post.slug | escape }}" lang="id">
+<div class="stamp"><time datetime="{{ post.tanggal | escape }}">{{ post.tanggal | date: "%d.%m.%Y" }}</time><span>{{ post.topik | escape }}</span></div>
+<div><h2>{% if post.tautan and post.tautan != "" %}<a href="{{ post.tautan | escape }}" target="_blank" rel="noopener noreferrer">{{ post.title | escape }}</a>{% else %}{{ post.title | escape }}{% endif %}</h2>
+{% if text != "" %}<div class="prose">{{ text | markdownify }}</div>{% endif %}</div>
+{% if post.tautan and post.tautan != "" %}<a class="outlet" href="{{ post.tautan | escape }}" target="_blank" rel="noopener noreferrer">{{ post.media | escape }} ↗</a>{% endif %}
+</article>
+{% endfor %}
+</div>
