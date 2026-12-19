@@ -13,6 +13,144 @@ settings:
     merge: true
   config: false
 content:
+- name: videos
+  label: Video · 6 klip Mentawai
+  type: collection
+  path: _data/videos
+  format: yaml
+  filename: '{primary}.yml'
+  operations:
+    create: false
+    delete: false
+    rename: false
+  view:
+    primary: title
+    fields:
+    - title
+    - title_en
+  fields:
+  - name: title
+    label: Judul · ID
+    type: string
+    required: true
+  - name: description
+    label: Deskripsi · ID
+    type: text
+    required: true
+  - name: title_en
+    label: Judul · EN
+    type: string
+    required: true
+  - name: description_en
+    label: Deskripsi · EN
+    type: text
+    required: true
+- name: footage
+  label: Teks halaman Video
+  type: file
+  path: _data/footage.yml
+  fields:
+  - name: label
+    label: Label koleksi · ID
+    type: string
+    required: true
+  - name: title
+    label: Judul utama · ID
+    type: string
+    required: true
+  - name: intro
+    label: Pengantar · ID
+    type: text
+    required: true
+  - name: archive
+    label: Judul daftar video · ID
+    type: string
+    required: true
+  - name: heading
+    label: Judul bagian bawah · ID
+    type: string
+    required: true
+  - name: about
+    label: Tentang koleksi · ID
+    type: text
+    required: true
+  - name: usage
+    label: Keterangan lisensi · ID
+    type: text
+    required: true
+  - name: label_en
+    label: Label koleksi · EN
+    type: string
+    required: true
+  - name: title_en
+    label: Judul utama · EN
+    type: string
+    required: true
+  - name: intro_en
+    label: Pengantar · EN
+    type: text
+    required: true
+  - name: archive_en
+    label: Judul daftar video · EN
+    type: string
+    required: true
+  - name: heading_en
+    label: Judul bagian bawah · EN
+    type: string
+    required: true
+  - name: about_en
+    label: Tentang koleksi · EN
+    type: text
+    required: true
+  - name: usage_en
+    label: Keterangan lisensi · EN
+    type: text
+    required: true
+- name: photopage
+  label: Teks halaman Photography
+  type: file
+  path: _data/photopage.yml
+  fields:
+  - name: title
+    label: Judul halaman · ID
+    type: string
+    required: true
+  - name: intro
+    label: Pengantar · ID
+    type: text
+    required: true
+  - name: label
+    label: Label saat galeri kosong · ID
+    type: string
+    required: true
+  - name: empty
+    label: Pesan saat galeri kosong · ID
+    type: text
+    required: true
+  - name: button
+    label: Tombol ke arsip video · ID
+    type: string
+    required: true
+  - name: title_en
+    label: Judul halaman · EN
+    type: string
+    required: true
+  - name: intro_en
+    label: Pengantar · EN
+    type: text
+    required: true
+  - name: label_en
+    label: Label saat galeri kosong · EN
+    type: string
+    required: true
+  - name: empty_en
+    label: Pesan saat galeri kosong · EN
+    type: text
+    required: true
+  - name: button_en
+    label: Tombol ke arsip video · EN
+    type: string
+    required: true
 - name: field_notes
   label: Field Notes
   type: collection
@@ -66,8 +204,7 @@ content:
   - name: body
     label: Isi tulisan
     type: rich-text
-    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan
-      isi dan lengkapi sumber di bawah.
+    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan isi dan lengkapi sumber di bawah.
   - name: media
     label: Nama media asal (opsional)
     type: string
@@ -128,8 +265,7 @@ content:
   - name: body
     label: Isi tulisan
     type: rich-text
-    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan
-      isi dan lengkapi sumber di bawah.
+    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan isi dan lengkapi sumber di bawah.
   - name: media
     label: Nama media asal (opsional)
     type: string

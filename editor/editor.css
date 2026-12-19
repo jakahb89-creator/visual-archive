@@ -20,3 +20,5 @@ input{font:inherit;width:auto;max-width:100%;accent-color:var(--ink)}input[type=
 input::file-selector-button{border:1px solid #a2aca1;padding:10px 14px;background:white;border-radius:5px;cursor:pointer;margin-right:10px}
 #status:empty{margin:0}
 @media(max-width:900px){nav{padding:19px 0}.deck,.tool{grid-template-columns:1fr}.start{padding:26px 0}.brand{display:block}.flex{float:right}.tool{gap:12px}.cta{font-size:14px}article h2{margin-top:12px}}
+
+@media(min-width:901px){.deck{grid-template-columns:repeat(2,1fr)}}
