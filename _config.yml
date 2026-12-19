@@ -4,8 +4,23 @@ baseurl: /visual-archive
 markdown: kramdown
 collections:
   field_notes:
-    output: false
+    output: true
+    permalink: /field-notes/:name/
   longform:
+    output: true
+    permalink: /longform/:name/
+  photography:
     output: false
 exclude:
-  - README.md
+- README.md
+defaults:
+- scope:
+    path: ''
+    type: field_notes
+  values:
+    layout: story
+- scope:
+    path: ''
+    type: longform
+  values:
+    layout: story

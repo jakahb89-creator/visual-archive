@@ -2,11 +2,16 @@
 <div class="stories">
 {% for post in posts %}
 {% assign text = post.content | strip %}
+{% assign scheme = post.tautan | slice: 0, 8 %}
+{% assign outside = false %}
+{% if text == "" and scheme == "https://" %}{% assign outside = true %}{% endif %}
+{% assign target = post.url | relative_url %}{% if outside %}{% assign target = post.tautan %}{% endif %}
 <article id="{{ post.slug | escape }}" lang="id">
 <div class="stamp"><time datetime="{{ post.tanggal | escape }}">{{ post.tanggal | date: "%d.%m.%Y" }}</time><span>{{ post.topik | escape }}</span></div>
-<div><h2>{% if post.tautan and post.tautan != "" %}<a href="{{ post.tautan | escape }}" target="_blank" rel="noopener noreferrer">{{ post.title | escape }}</a>{% else %}{{ post.title | escape }}{% endif %}</h2>
-{% if text != "" %}<div class="prose">{{ text | markdownify }}</div>{% endif %}</div>
-{% if post.tautan and post.tautan != "" %}<a class="outlet" href="{{ post.tautan | escape }}" target="_blank" rel="noopener noreferrer">{{ post.media | escape }} ↗</a>{% endif %}
+<div>{% if post.foto and post.foto != "" %}<img class="storycover" src="{{ post.foto | escape }}" alt="{{ post.alt | default: post.title | escape }}" loading="lazy">{% endif %}
+<h2><a href="{{ target | escape }}"{% if outside %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title | escape }}</a></h2>
+{% if text != "" %}<p>{{ text | strip_html | normalize_whitespace | truncatewords: 30 | escape }}</p>{% endif %}</div>
+<a class="outlet" href="{{ target | escape }}"{% if outside %} target="_blank" rel="noopener noreferrer">{{ post.media | default: 'Sumber' | escape }} ↗{% else %}>Jaka HB →{% endif %}</a>
 </article>
 {% endfor %}
 </div>

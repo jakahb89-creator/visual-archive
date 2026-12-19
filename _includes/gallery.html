@@ -1,0 +1,10 @@
+{% assign photos = site.photography | sort: 'tanggal' | reverse %}
+<div class="photogrid">
+{% for photo in photos %}{% if photo.foto and photo.foto != "" %}
+{% assign title = photo.title %}{% assign caption = photo.caption %}
+{% if page.lang == 'en' %}{% assign title = photo.title_en | default: title %}{% assign caption = photo.caption_en | default: caption %}{% endif %}
+<figure><a href="{{ photo.foto | escape }}"><img src="{{ photo.foto | escape }}" loading="lazy" alt="{{ photo.alt | default: title | escape }}"></a>
+<figcaption><small>{{ photo.tanggal | date: "%d.%m.%Y" }} · {{ photo.topik | escape }}</small><h2>{{ title | escape }}</h2><p>{{ caption | escape | newline_to_br }}</p>
+© {{ photo.kredit | default: "Jaka HB" | escape }} · <a href="mailto:jakahb.89@gmail.com?subject=Photography%20{{ photo.slug | url_encode }}">{% if page.lang == 'en' %}Licensing{% else %}Lisensi{% endif %} ↗</a></figcaption></figure>
+{% endif %}{% endfor %}
+</div>

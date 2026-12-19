@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <url><loc>https://jakahb89-creator.github.io/visual-archive/</loc></url>
@@ -18,4 +21,6 @@
 <url><loc>https://jakahb89-creator.github.io/visual-archive/longform/</loc></url>
 <url><loc>https://jakahb89-creator.github.io/visual-archive/en/field-notes/</loc></url>
 <url><loc>https://jakahb89-creator.github.io/visual-archive/en/longform/</loc></url>
+{% if site.photography.size > 0 %}<url><loc>{{ '/photography/' | absolute_url }}</loc></url><url><loc>{{ '/en/photography/' | absolute_url }}</loc></url>{% endif %}
+{% assign articles = site.field_notes | concat: site.longform %}{% for item in articles %}{% assign body = item.content | strip %}{% if body != "" %}<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>{% endif %}{% endfor %}
 </urlset>

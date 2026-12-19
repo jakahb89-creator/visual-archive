@@ -1,0 +1,195 @@
+media:
+  input: uploads
+  output: /visual-archive/uploads
+  extensions:
+  - jpg
+  - jpeg
+  - webp
+  - png
+  maxsize: 5MB
+  rename: random
+settings:
+  content:
+    merge: true
+  config: false
+content:
+- name: field_notes
+  label: Field Notes
+  type: collection
+  path: _field_notes
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    - tanggal
+    - topik
+    primary: title
+    sort:
+    - tanggal
+    - title
+    default:
+      sort: tanggal
+      order: desc
+  operations:
+    rename: false
+    delete: false
+  fields:
+  - name: title
+    label: Judul
+    type: string
+    required: true
+  - name: tanggal
+    label: Tanggal
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: topik
+    label: Topik
+    type: string
+  - name: foto
+    label: Foto sampul
+    type: image
+    required: false
+    description: Gunakan salinan untuk web tanpa GPS. Semua unggahan bersifat publik.
+  - name: alt
+    label: Deskripsi visual untuk pembaca layar
+    type: string
+    required: false
+  - name: caption
+    label: Keterangan foto
+    type: text
+  - name: kredit
+    label: Kredit foto
+    type: string
+    default: Jaka HB
+  - name: body
+    label: Isi tulisan
+    type: rich-text
+    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan
+      isi dan lengkapi sumber di bawah.
+  - name: media
+    label: Nama media asal (opsional)
+    type: string
+  - name: tautan
+    label: Tautan sumber (opsional)
+    type: string
+    description: Gunakan alamat lengkap dengan https://
+- name: longform
+  label: Longform
+  type: collection
+  path: _longform
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    - tanggal
+    - topik
+    primary: title
+    sort:
+    - tanggal
+    - title
+    default:
+      sort: tanggal
+      order: desc
+  operations:
+    rename: false
+    delete: false
+  fields:
+  - name: title
+    label: Judul
+    type: string
+    required: true
+  - name: tanggal
+    label: Tanggal
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: topik
+    label: Topik
+    type: string
+  - name: foto
+    label: Foto sampul
+    type: image
+    required: false
+    description: Gunakan salinan untuk web tanpa GPS. Semua unggahan bersifat publik.
+  - name: alt
+    label: Deskripsi visual untuk pembaca layar
+    type: string
+    required: false
+  - name: caption
+    label: Keterangan foto
+    type: text
+  - name: kredit
+    label: Kredit foto
+    type: string
+    default: Jaka HB
+  - name: body
+    label: Isi tulisan
+    type: rich-text
+    description: Untuk tulisan lengkap, tulis di sini. Untuk tautan saja, kosongkan
+      isi dan lengkapi sumber di bawah.
+  - name: media
+    label: Nama media asal (opsional)
+    type: string
+  - name: tautan
+    label: Tautan sumber (opsional)
+    type: string
+    description: Gunakan alamat lengkap dengan https://
+- name: photography
+  label: Photography
+  type: collection
+  path: _photography
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    - tanggal
+    - topik
+    primary: title
+    sort:
+    - tanggal
+    - title
+    default:
+      sort: tanggal
+      order: desc
+  operations:
+    rename: false
+    delete: false
+  fields:
+  - name: title
+    label: Judul
+    type: string
+    required: true
+  - name: tanggal
+    label: Tanggal
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: topik
+    label: Lokasi umum
+    type: string
+  - name: foto
+    label: Foto
+    type: image
+    required: true
+    description: Gunakan salinan untuk web tanpa GPS. Semua unggahan bersifat publik.
+  - name: alt
+    label: Deskripsi visual untuk pembaca layar
+    type: string
+    required: true
+  - name: caption
+    label: Keterangan foto
+    type: text
+  - name: kredit
+    label: Kredit foto
+    type: string
+    default: Jaka HB
+  - name: title_en
+    label: Judul dalam bahasa Inggris (opsional)
+    type: string
+  - name: caption_en
+    label: Keterangan dalam bahasa Inggris (opsional)
+    type: string

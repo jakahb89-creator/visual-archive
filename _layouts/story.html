@@ -1,0 +1,15 @@
+{% assign story = content | strip %}{% assign scheme = page.tautan | slice: 0, 8 %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Jaka HB</title>
+{% if story == "" %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url | escape }}"><link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<meta name="description" content="{{ content | strip_html | normalize_whitespace | truncate: 158 | escape }}">
+{% if page.foto and page.foto != "" %}<meta property="og:image" content="{{ site.url }}{{ page.foto | escape }}">{% endif %}</head>
+<body class="journal"><nav><a class="brand" href="{{ '/' | relative_url }}">JAKA HB <small>Visual Archive</small></a>
+{% if page.collection == 'longform' %}<a href="{{ '/longform/' | relative_url }}">← Longform</a>{% else %}<a href="{{ '/field-notes/' | relative_url }}">← Field Notes</a>{% endif %}</nav>
+<main class="reading"><div class="tag">{{ page.topik | default: "Jaka HB" | escape }}</div>
+<h1>{{ page.title | escape }}</h1><p>Jaka Hendra Baittri · {{ page.tanggal | date: "%d.%m.%Y" }}</p>
+{% if page.foto and page.foto != "" %}<figure><img src="{{ page.foto | escape }}" alt="{{ page.alt | default: page.title | escape }}"><figcaption>{{ page.caption | escape }} · {{ page.kredit | default: 'Jaka HB' | escape }}</figcaption></figure>{% endif %}
+<div class="prose">{{ content }}</div>
+{% if scheme == 'https://' %}<p><a class="cta" href="{{ page.tautan | escape }}" rel="noopener noreferrer">{{ page.media | default: "Baca di sumber asli" | escape }} ↗</a></p>{% endif %}
+</main></body></html>
